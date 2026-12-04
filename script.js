@@ -1,4 +1,4 @@
-const BUSINESS_EMAIL = "hello@example.com"; // ← change this to your real email
+const BUSINESS_EMAIL = "clcarique@gmail.com";
 
 // ============================================
 // RATES (all in PHP)
@@ -286,7 +286,7 @@ PRINT • COPY • BIND • DESIGN`
 
       const formNote = document.getElementById("formNote");
 
-      if (BUSINESS_EMAIL === "hello@example.com") {
+      if (!BUSINESS_EMAIL || BUSINESS_EMAIL === "hello@example.com") {
         formNote.textContent = "Please set your real business email in script.js before submitting.";
         formNote.style.color = "#6e0707";
         return;
@@ -295,6 +295,51 @@ PRINT • COPY • BIND • DESIGN`
       window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
       formNote.textContent = "Your inquiry is ready! Please send the email using your email application.";
       formNote.style.color = "#2e7d32";
+    });
+  }
+
+  // ---------- FEEDBACK FORM ----------
+  const feedbackForm = document.getElementById("feedbackForm");
+  if (feedbackForm) {
+    feedbackForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(feedbackForm);
+      const name = formData.get("fb-name");
+      const email = formData.get("fb-email");
+      const rating = formData.get("fb-rating");
+      const message = formData.get("fb-message") || "";
+
+      const ratingLabels = {
+        "5": "★★★★★ Excellent",
+        "4": "★★★★☆ Good",
+        "3": "★★★☆☆ Average",
+        "2": "★★☆☆☆ Below Average",
+        "1": "★☆☆☆☆ Very Poor"
+      };
+
+      const subject = encodeURIComponent(`Campus Print Hub – Feedback from ${name}`);
+      const body = encodeURIComponent(
+`CAMPUS PRINT HUB — CUSTOMER FEEDBACK
+
+Customer Name: ${name}
+Customer Email: ${email}
+
+Rating: ${ratingLabels[rating] || rating}
+
+FEEDBACK:
+${message}
+
+Thank you for sharing your experience with Campus Print Hub!`
+      );
+
+      const feedbackNote = document.getElementById("feedbackNote");
+
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+      if (feedbackNote) {
+        feedbackNote.textContent = "Your feedback is ready! Please send the email using your email application.";
+        feedbackNote.style.color = "#2e7d32";
+      }
     });
   }
 

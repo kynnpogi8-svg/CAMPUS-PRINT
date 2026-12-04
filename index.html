@@ -20,6 +20,7 @@
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
       <a href="#about">About</a>
+      <a href="#feedback">Feedback</a>
       <a class="nav-cta" href="#contact">Get a Quote <span>↗</span></a>
     </nav>
   </header>
@@ -151,7 +152,7 @@
           <p>Select a service, fill in the details, and we’ll prepare your inquiry. Estimates are calculated live based on current rates.</p>
           <div class="contact-detail">
             <span>EMAIL</span>
-            <a href="mailto:hello@example.com">hello@example.com</a>
+            <a href="mailto:clcarique@gmail.com">clcarique@gmail.com</a>
           </div>
           <div class="contact-detail">
             <span>LOCATION</span>
@@ -276,8 +277,48 @@
             Prepare inquiry <span>↗</span>
           </button>
           <p class="form-note" id="formNote">
-            This will open your email app with a pre-filled message. Change the business email in script.js before going live.
+            This will open your email app with a pre-filled message addressed to clcarique@gmail.com.
           </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="feedback-section section" id="feedback">
+      <div class="feedback-inner">
+        <div class="feedback-copy">
+          <p class="eyebrow">WE VALUE YOUR OPINION</p>
+          <h2>Send us your<br><em>feedback.</em></h2>
+          <p>Had a good experience? Found something we can improve? Tell us — your feedback helps Campus Print Hub serve students better.</p>
+        </div>
+
+        <form class="quote-form feedback-form" id="feedbackForm">
+          <h3>Share Feedback</h3>
+          <p class="form-intro">Your message will be sent to clcarique@gmail.com</p>
+
+          <label for="fb-name">Your name</label>
+          <input id="fb-name" name="fb-name" type="text" placeholder="Full name" required>
+
+          <label for="fb-email">Email address</label>
+          <input id="fb-email" name="fb-email" type="email" placeholder="you@example.com" required>
+
+          <label for="fb-rating">How was your experience?</label>
+          <select id="fb-rating" name="fb-rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★☆ Good</option>
+            <option value="3">★★★☆☆ Average</option>
+            <option value="2">★★☆☆☆ Below</option>
+            <option value="1">★☆☆☆☆ Very Poor</option>
+          </select>
+
+          <label for="fb-message">Your feedback</label>
+          <textarea id="fb-message" name="fb-message" rows="4" placeholder="Tell us what you liked or what we can improve..." required></textarea>
+
+          <button class="button button-dark submit-button" type="submit">
+            Send Feedback <span>↗</span>
+          </button>
+          <p class="form-note" id="feedbackNote">This will open your email app with a pre-filled message.</p>
         </form>
       </div>
     </section>
